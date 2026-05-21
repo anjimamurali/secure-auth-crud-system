@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task API Dashboard</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Primetrade.ai Backend Assignment</p>
+          <h1>Secure Task API Dashboard</h1>
+          <p class="subtitle">Register, log in, and manage protected tasks through the FastAPI backend.</p>
+        </div>
+        <a class="docs-link" href="http://127.0.0.1:8000/docs" target="_blank" rel="noreferrer">Swagger Docs</a>
+      </section>
+
+      <div id="message" class="message" hidden></div>
+
+      <section class="grid">
+        <form id="register-form" class="panel">
+          <h2>Create Account</h2>
+          <label>
+            Full name
+            <input id="register-name" type="text" minlength="2" maxlength="120" required />
+          </label>
+          <label>
+            Email
+            <input id="register-email" type="email" required />
+          </label>
+          <label>
+            Password
+            <div class="password-container">
+              <input id="register-password" type="password" minlength="8" required />
+              <button type="button" class="toggle-password" data-target="register-password">👁️</button>
+            </div>
+          </label>
+          <button type="submit">Register</button>
+        </form>
+
+        <form id="login-form" class="panel">
+          <h2>Login</h2>
+          <label>
+            Email
+            <input id="login-email" type="email" required />
+          </label>
+          <label>
+            Password
+            <div class="password-container">
+              <input id="login-password" type="password" required />
+              <button type="button" class="toggle-password" data-target="login-password">👁️</button>
+            </div>
+          </label>
+          <button type="submit">Login</button>
+          <button id="logout-button" class="secondary" type="button">Logout</button>
+        </form>
+      </section>
+
+      <section class="panel dashboard">
+        <div class="dashboard-header">
+          <div>
+            <p class="eyebrow">Protected Area</p>
+            <h2>Tasks</h2>
+            <p id="current-user" class="muted">Log in to view your dashboard.</p>
+          </div>
+          <button id="refresh-button" class="secondary" type="button">Refresh</button>
+        </div>
+
+        <form id="task-form" class="task-form">
+          <input id="task-title" type="text" placeholder="Task title" maxlength="120" required />
+          <input id="task-description" type="text" placeholder="Description" maxlength="2000" />
+          <button type="submit">Add Task</button>
+        </form>
+
+        <div id="admin-stats" class="stats" hidden></div>
+        <div id="tasks" class="tasks"></div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
